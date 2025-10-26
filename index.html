@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Formulário Oficial - Família PkB</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+
+/* ========== CORES E VARIÁVEIS ========== */
+:root {
+  --bg: linear-gradient(135deg, #1b1b2f, #0f0f1a);
+  --card-bg: #1e1e2f;
+  --accent: #ff7f50;
+  --accent-dark: #ff6347;
+  --text: #f0f0f0;
+  --subtext: #aaa;
+  --shadow: rgba(0,0,0,0.5);
+}
+
+/* ========== RESET ========== */
+* { box-sizing: border-box; margin:0; padding:0; font-family: 'Poppins', sans-serif; }
+body { background: var(--bg); color: var(--text); display:flex; flex-direction:column; align-items:center; min-height:100vh; padding:30px 15px; }
+
+/* ========== CABEÇALHO ========== */
+header { text-align:center; margin-bottom:30px; animation: fadeInDown 0.8s ease;}
+header h1 { font-size:clamp(2rem,5vw,3rem); font-weight:800; background: linear-gradient(90deg,#ff7f50,#ffb347); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow:0 0 10px rgba(255,127,80,0.5);}
+header p { font-size:1rem; color:var(--subtext); margin-top:8px; }
+
+/* ========== CONTAINER PRINCIPAL ========== */
+.container { width:100%; max-width:720px; display:flex; flex-direction:column; gap:20px; }
+
+/* ========== CARDS ========== */
+.card { background: var(--card-bg); border-radius:20px; padding:25px; box-shadow:0 8px 20px var(--shadow); transition:all 0.3s ease; border-left:5px solid var(--accent); }
+.card-header { display:flex; justify-content:space-between; align-items:center; cursor:pointer; }
+.card-title { font-weight:700; font-size:1.2rem; }
+.card-toggle { font-weight:900; font-size:1.2rem; }
+.card-content { margin-top:15px; display:none; }
+.card.open .card-content { display:block; }
+
+/* ========== LABEL E INPUT ========== */
+label { display:block; font-weight:600; margin-top:12px; color:var(--text);}
+input, textarea { width:100%; padding:12px 14px; margin-top:6px; border-radius:12px; border:none; background:#2c2c3e; color:var(--text); font-size:1rem; transition: all 0.3s; }
+input:focus, textarea:focus { outline:none; box-shadow:0 0 10px var(--accent); border:1.5px solid var(--accent); }
+
+/* ========== RADIO CHIPS EM GRID ========== */
+.radio-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:12px; }
+.chip input { display:none; }
+.chip label { display:block; background:#2a2a3a; padding:10px 12px; border-radius:14px; cursor:pointer; font-weight:600; transition: all 0.3s; border:1.5px solid #444; text-align:center;}
+.chip input:checked + label { background: var(--accent); color:#000; border-color:var(--accent); box-shadow:0 0 5px var(--accent);}
+.chip .btn-exp { margin-top:6px; padding:6px 8px; font-size:0.8rem; width:100%; border-radius:10px; border:none; background:var(--accent-dark); color:#000; cursor:pointer; transition:0.3s;}
+.chip .btn-exp:hover{filter:brightness(1.1);}
+
+/* ========== EXPLICAÇÃO ========== */
+.explanation { display:none; background:#2c2c3e; padding:8px; border-radius:10px; margin-top:5px; font-size:0.85rem; text-align:center; }
+
+/* ========== BOTÕES ========== */
+.btn { border:none; border-radius:14px; padding:15px 0; font-weight:700; font-size:1.1rem; cursor:pointer; transition:0.3s; width:100%; margin-top:12px; }
+.btn-primary { background:var(--accent); color:#000; box-shadow:0 5px 15px rgba(255,127,80,0.4);}
+.btn-primary:hover { filter:brightness(1.1); transform:translateY(-2px);}
+.btn-copy { background: var(--accent-dark); color:#000; display:none; margin-top:10px; }
+
+/* ========== RESULTADO ========== */
+pre.result { margin-top:18px; background:#000; padding:15px; border-radius:12px; border:2px solid var(--accent); white-space:pre-wrap; font-family:monospace; font-size:0.95rem; display:none; }
+
+/* ========== ALERTA ========== */
+.alert { color:#e74c3c; background:rgba(231,76,60,0.1); border:2px solid #e74c3c; padding:12px; border-radius:12px; text-align:center; font-weight:700; display:none; margin-top:10px; }
+
+/* ========== FOOTER ========== */
+footer { margin-top:30px; text-align:center; color:var(--subtext); font-size:0.9rem; }
+
+/* ========== ANIMAÇÕES ========== */
+@keyframes fadeInDown { from {opacity:0; transform:translateY(-15px)} to {opacity:1; transform:translateY(0)} }
+@keyframes fadeInUp { from {opacity:0; transform:translateY(15px)} to {opacity:1; transform:translateY(0)} }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ALISTAMENTO PkB ELITE</h1>
+  <p>Mostre seu valor. Preencha com honra.</p>
+</header>
+
+<div class="container">
+
+<!-- SEÇÃO 1 -->
+<section class="card open">
+  <div class="card-header" data-toggle>
+    <div class="card-title">🧾 Informações Básicas</div><div class="card-toggle">➖</div>
+  </div>
+  <div class="card-content">
+    <label>Idade:</label>
+    <input type="number" id="age" min="10" max="120" placeholder="Ex: 18">
+    <label>Apelido / Nome no jogo:</label>
+    <input type="text" id="preferredName" placeholder="Ex: Melcky">
+    <label>Recrutador:</label>
+    <input type="text" id="recruiter" placeholder="Quem te indicou">
+  </div>
+</section>
+
+<!-- SEÇÃO 2 -->
+<section class="card">
+  <div class="card-header" data-toggle>
+    <div class="card-title">⚙️ Função na Família</div><div class="card-toggle">➕</div>
+  </div>
+  <div class="card-content">
+    <div class="radio-grid">
+      <!-- Cada função com botão de explicação -->
+      <div class="chip">
+        <input type="radio" name="role" id="seguranca" value="🛡️ Segurança">
+        <label for="seguranca">🛡️ Segurança</label>
+        <button class="btn-exp" onclick="toggleExp('expSeg')">Explicação</button>
+        <div class="explanation" id="expSeg">Mantém a ordem interna, protege membros e garante respeito.</div>
+      </div>
+
+      <div class="chip">
+        <input type="radio" name="role" id="recrutadorRole" value="🎯 Recrutador">
+        <label for="recrutadorRole">🎯 Recrutador</label>
+        <button class="btn-exp" onclick="toggleExp('expRec')">Explicação</button>
+        <div class="explanation" id="expRec">Atrai novos membros ativos em salas, redes e eventos.</div>
+      </div>
+
+      <div class="chip">
+        <input type="radio" name="role" id="coordenador" value="🎭 Coordenador de Eventos">
+        <label for="coordenador">🎭 Coordenador</label>
+        <button class="btn-exp" onclick="toggleExp('expCoord')">Explicação</button>
+        <div class="explanation" id="expCoord">Organiza atividades internas para manter o grupo engajado.</div>
+      </div>
+
+      <div class="chip">
+        <input type="radio" name="role" id="instrutor" value="📚 Instrutor">
+        <label for="instrutor">📚 Instrutor</label>
+        <button class="btn-exp" onclick="toggleExp('expInstr')">Explicação</button>
+        <div class="explanation" id="expInstr">Ensina regras, evolução e jogos para novos membros.</div>
+      </div>
+
+      <div class="chip">
+        <input type="radio" name="role" id="observador" value="👁️ Observador Estratégico">
+        <label for="observador">👁️ Observador</label>
+        <button class="btn-exp" onclick="toggleExp('expObs')">Explicação</button>
+        <div class="explanation" id="expObs">Analisa famílias, identifica oportunidades e reporta à liderança.</div>
+      </div>
+
+      <div class="chip">
+        <input type="radio" name="role" id="conselheiro" value="🧠 Conselheiro">
+        <label for="conselheiro">🧠 Conselheiro</label>
+        <button class="btn-exp" onclick="toggleExp('expCons')">Explicação</button>
+        <div class="explanation" id="expCons">Orientações estratégicas para decisões e cargos diversos.</div>
+      </div>
+
+      <div class="chip">
+        <input type="radio" name="role" id="moderador" value="🧩 Moderador de Grupo">
+        <label for="moderador">🧩 Moderador</label>
+        <button class="btn-exp" onclick="toggleExp('expMod')">Explicação</button>
+        <div class="explanation" id="expMod">Organiza chats, evita spam, resolve conflitos e mantém regras.</div>
+      </div>
+
+      <div class="chip">
+        <input type="radio" name="role" id="diplomata" value="🔗 Diplomata">
+        <label for="diplomata">🔗 Diplomata</label>
+        <button class="btn-exp" onclick="toggleExp('expDip')">Explicação</button>
+        <div class="explanation" id="expDip">Representa a família em negociações e alianças externas.</div>
+      </div>
+
+      <div class="chip">
+        <input type="radio" name="role" id="guia" value="🧭 Guia de Novatos">
+        <label for="guia">🧭 Guia</label>
+        <button class="btn-exp" onclick="toggleExp('expGuia')">Explicação</button>
+        <div class="explanation" id="expGuia">Acompanha novos membros, apresenta a estrutura e integração.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEÇÃO 3 -->
+<section class="card">
+  <div class="card-header" data-toggle>
+    <div class="card-title">📊 Atividade</div><div class="card-toggle">➕</div>
+  </div>
+  <div class="card-content">
+    <div class="radio-grid">
+      <div class="chip"><input type="radio" name="activityLevel" id="baixo" value="Baixo"><label for="baixo">Baixo</label></div>
+      <div class="chip"><input type="radio" name="activityLevel" id="medio" value="Médio"><label for="medio">Médio</label></div>
+      <div class="chip"><input type="radio" name="activityLevel" id="alto" value="Alto"><label for="alto">Alto</label></div>
+    </div>
+    <label>Horário ativo:</label>
+    <input type="text" id="activeHours" placeholder="Ex: Noite">
+    <label>Tempo jogando:</label>
+    <input type="text" id="timePlaying" placeholder="Ex: 2 anos">
+    <label>Outras famílias:</label>
+    <textarea id="previousFamily" rows="2" placeholder="Se já fez parte de alguma."></textarea>
+  </div>
+</section>
+
+<!-- SEÇÃO 4 -->
+<section class="card">
+  <div class="card-header" data-toggle>
+    <div class="card-title">💬 Informações Extras</div><div class="card-toggle">➕</div>
+  </div>
+  <div class="card-content">
+    <label>Pontos fortes:</label>
+    <textarea id="strengths" rows="2" placeholder="Ex: Comunicação, liderança..."></textarea>
+    <label>Objetivo na família:</label>
+    <textarea id="goal" rows="2" placeholder="O que quer alcançar aqui?"></textarea>
+  </div>
+</section>
+
+<div class="alert" id="alertText">
+  🚨 Campos essenciais não podem estar vazios!
+</div>
+
+<button id="finalizeBtn" class="btn btn-primary" type="button">FINALIZAR E GERAR TEXTO</button>
+<button id="copyBtn" class="btn btn-copy" type="button">📋 COPIAR TEXTO GERADO</button>
+
+<pre id="resultText" class="result"></pre>
+
+<footer>© 2025 Família PkB. Todos os direitos reservados.</footer>
+
+<script>
+// Toggle cards
+document.querySelectorAll('[data-toggle]').forEach(h=>{
+  h.addEventListener('click',()=>{
+    const c=h.closest('.card');
+    const t=h.querySelector('.card-toggle');
+    const open=c.classList.toggle('open');
+    t.textContent=open?'➖':'➕';
+  });
+});
+
+// Toggle explicações
+function toggleExp(id){
+  const el=document.getElementById(id);
+  el.style.display=el.style.display==='block'?'none':'block';
+}
+
+// Campos
+const fields = {
+  age: document.getElementById('age'),
+  recruiter: document.getElementById('recruiter'),
+  preferredName: document.getElementById('preferredName'),
+  previousFamily: document.getElementById('previousFamily'),
+  timePlaying: document.getElementById('timePlaying'),
+  strengths: document.getElementById('strengths'),
+  goal: document.getElementById('goal'),
+  activeHours: document.getElementById('activeHours')
+};
+
+function getRadioValue(name){
+  const radiosEl=document.getElementsByName(name);
+  for(let r of radiosEl) if(r.checked) return r.value;
+  return '';
+}
+
+function readData(){
+  return {
+    age: fields.age.value,
+    recruiter: fields.recruiter.value,
+    preferredName: fields.preferredName.value,
+    role: getRadioValue('role'),
+    activityLevel: getRadioValue('activityLevel'),
+    activeHours: fields.activeHours.value,
+    timePlaying: fields.timePlaying.value,
+    previousFamily: fields.previousFamily.value,
+    strengths: fields.strengths.value,
+    goal: fields.goal.value
+  };
+}
+
+// Resultado compacto
+function buildText(d){
+  let res = "📝 FORMULÁRIO PKB ELITE\n━━━━━━━━━━━━━━━\n";
+  if(d.preferredName) res += `👤 Apelido: ${d.preferredName}\n`;
+  if(d.age) res += `🎂 Idade: ${d.age}\n`;
+  if(d.recruiter) res += `🧭 Recrutador: ${d.recruiter}\n`;
+  if(d.role) res += `⚙️ Função Escolhida: ${d.role}\n`;
+  if(d.activityLevel) res += `📊 Atividade: ${d.activityLevel}\n`;
+  if(d.activeHours) res += `⏰ Horário ativo: ${d.activeHours}\n`;
+  if(d.timePlaying) res += `🎮 Tempo jogando: ${d.timePlaying}\n`;
+  if(d.previousFamily) res += `🏠 Famílias anteriores: ${d.previousFamily}\n`;
+  if(d.strengths) res += `💪 Pontos fortes: ${d.strengths}\n`;
+  if(d.goal) res += `🎯 Objetivo: ${d.goal}\n`;
+  res += "━━━━━━━━━━━━━━━\n";
+  res += `📅 Data: ${new Date().toLocaleDateString()}`;
+  return res;
+}
+
+const finalizeBtn=document.getElementById('finalizeBtn');
+const copyBtn=document.getElementById('copyBtn');
+const resultText=document.getElementById('resultText');
+const alertText=document.getElementById('alertText');
+
+finalizeBtn.addEventListener('click',()=>{
+  const d=readData();
+  if(!d.age||!d.preferredName||!d.recruiter||!d.role||!d.activityLevel){
+    alertText.style.display='block';
+    resultText.style.display='none';
+    copyBtn.style.display='none';
+    return;
+  }
+  alertText.style.display='none';
+  resultText.textContent=buildText(d);
+  resultText.style.display='block';
+  copyBtn.style.display='inline-block';
+  copyBtn.textContent='📋 COPIAR TEXTO GERADO';
+});
+
+copyBtn.addEventListener('click',()=>{
+  const temp=document.createElement('textarea');
+  temp.value=resultText.textContent;
+  document.body.appendChild(temp);
+  temp.select();
+  try{ document.execCommand('copy'); copyBtn.textContent='✅ COPIADO!'; }
+  catch(err){ copyBtn.textContent='❌ ERRO'; }
+  document.body.removeChild(temp);
+  setTimeout(()=>copyBtn.textContent='📋 COPIAR TEXTO GERADO',1800);
+});
+</script>
+</body>
+</html>
